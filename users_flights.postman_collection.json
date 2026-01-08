@@ -1,0 +1,197 @@
+{
+  "info": {
+    "_postman_id": "b9f3d9a1-1c3e-4a77-9f6e-0b8c1cbb12ab",
+    "name": "users_flights_project",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "users",
+      "item": [
+        {
+          "name": "create user",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Ali\",\n  \"age\": 23,\n  \"country\": \"Uzbekistan\"\n}"
+            },
+            "url": {
+              "raw": "{{baseURL}}/users",
+              "host": ["{{baseURL}}"],
+              "path": ["users"]
+            }
+          }
+        },
+        {
+          "name": "get users",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseURL}}/users",
+              "host": ["{{baseURL}}"],
+              "path": ["users"]
+            }
+          }
+        },
+        {
+          "name": "get user by id",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseURL}}/users/1",
+              "host": ["{{baseURL}}"],
+              "path": ["users", "1"]
+            }
+          }
+        },
+        {
+          "name": "update user",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Ali Updated\",\n  \"age\": 24\n}"
+            },
+            "url": {
+              "raw": "{{baseURL}}/users/1",
+              "host": ["{{baseURL}}"],
+              "path": ["users", "1"]
+            }
+          }
+        },
+        {
+          "name": "delete user",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseURL}}/users/1",
+              "host": ["{{baseURL}}"],
+              "path": ["users", "1"]
+            }
+          }
+        },
+        {
+          "name": "assign flight to users",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"flightId\": 2,\n  \"userIds\": [1, 3, 5]\n}"
+            },
+            "url": {
+              "raw": "{{baseURL}}/users/assign-flight",
+              "host": ["{{baseURL}}"],
+              "path": ["users", "assign-flight"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "flights",
+      "item": [
+        {
+          "name": "create flight",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"flightNum\": \"HY-101\",\n  \"company\": \"Uzbekistan Airways\",\n  \"departureTime\": \"09:30\",\n  \"arrivalTime\": \"12:15\"\n}"
+            },
+            "url": {
+              "raw": "{{baseURL}}/flights",
+              "host": ["{{baseURL}}"],
+              "path": ["flights"]
+            }
+          }
+        },
+        {
+          "name": "get flights",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseURL}}/flights",
+              "host": ["{{baseURL}}"],
+              "path": ["flights"]
+            }
+          }
+        },
+        {
+          "name": "get flight by id",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseURL}}/flights/1",
+              "host": ["{{baseURL}}"],
+              "path": ["flights", "1"]
+            }
+          }
+        },
+        {
+          "name": "update flight",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"company\": \"Qatar Airways\"\n}"
+            },
+            "url": {
+              "raw": "{{baseURL}}/flights/1",
+              "host": ["{{baseURL}}"],
+              "path": ["flights", "1"]
+            }
+          }
+        },
+        {
+          "name": "delete flight",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseURL}}/flights/1",
+              "host": ["{{baseURL}}"],
+              "path": ["flights", "1"]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseURL",
+      "value": "http://localhost:3000",
+      "type": "default"
+    }
+  ]
+}
