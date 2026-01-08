@@ -10,6 +10,12 @@ async function start() {
   });
   app.setGlobalPrefix("api");
 
+  // CORS configuration
+  app.enableCors({
+    origin: "http://localhost:5173",
+    credentials: true,
+  });
+
   // Swagger configuration
   const config = new DocumentBuilder()
     .setTitle("Airport API")
