@@ -23,11 +23,11 @@ export class Flight {
   company: string;
 
   @ApiProperty({ description: "Departure time", example: "10:30" })
-  @Column({ type: "varchar", length: 10 })
+  @Column({ type: "varchar", length: 30 })
   departureTime: string;
 
   @ApiProperty({ description: "Arrival time", example: "14:45" })
-  @Column({ type: "varchar", length: 10 })
+  @Column({ type: "varchar", length: 30 })
   arrivalTime: string;
 
   @ApiProperty({ description: "Creation timestamp" })
